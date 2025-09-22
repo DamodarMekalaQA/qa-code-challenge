@@ -3,16 +3,23 @@ import { baseQuery } from "../../src/api/baseQuery";
 
 describe("baseQuery", () => {
   it("returns an error object when API call fails", async () => {
-    global.fetch = vi.fn().mockResolvedValue({
-      ok: false,
+    const mockResponse = new Response(JSON.stringify({ message: "Not Found" }), {
       status: 404,
-      json: () => Promise.resolve({ message: "Not Found" }),
+      headers: { "Content-Type": "application/json" },
     });
 
-    const result = await baseQuery({ url: "/pokemon/doesnotexist" });
+    global.fetch = vi.fn().mockResolvedValue(mockResponse);
 
-    // Before-fix: may throw or return undefined
-    // After-fix: should return structured error
+    const fakeApi: any = { getState: () => ({}), dispatch: vi.fn() };
+
+    const result = await baseQuery(
+      { url: "/pokemon/doesnotexist" },
+      fakeApi,
+      {}
+    );
+
+    console.log("Result:", result);
+
     expect(result.error).toBeDefined();
     expect(result.error.status).toBe(404);
   });

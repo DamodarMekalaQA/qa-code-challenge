@@ -1,10 +1,10 @@
 import { BasePage } from './base.page';
-import { expect } from '@playwright/test';       // ✅ from Playwright
-import { test } from '../fixtures/test-fixtures'; // ✅ from your fixtures
+import { expect } from '@playwright/test';
+import { PokemonDetailPage } from './pokemonDetail.page';
 
 
 export class PokemonListPage extends BasePage {
-  // ✅ Locators
+  // Locators
   readonly listItems: Locator;
   readonly prevButton: Locator;
   readonly nextButton: Locator;
@@ -17,35 +17,58 @@ export class PokemonListPage extends BasePage {
     this.nextButton = this.page.getByRole('button', { name: 'Next page' });
     this.pageSizeInput = this.page.locator('input[type="number"]');
   }
+async goto() {
+  await super.goto('/');
+  await this.listItems.first().waitFor({ state: 'visible' }); // ensure list is loaded
+}
 
-  // ✅ Methods
+
+// Get names of all Pokémon currently displayed in the list
   async getAllNames(): Promise<string[]> {
     return this.listItems.allTextContents();
   }
 
+// Get the first Pokémon’s name
   async getFirstPokemonName(): Promise<string> {
     return this.listItems.first().innerText();
   }
 
-  async clickPokemonByIndex(index: number) {
-    await this.listItems.nth(index).click();
-  }
+  // Click a Pokémon by index and return a Detail Page object
+   async clickPokemonByIndex(index: number): Promise<PokemonDetailPage> {
+      await this.listItems.nth(index).click();
+      return new PokemonDetailPage(this.page);
+    }
 
+ // Go to next page
   async clickNext() {
     await this.nextButton.click();
   }
 
+// Go to previous page
   async clickPrev() {
     await this.prevButton.click();
   }
 
+ // Compare if list has changed after an action
   async listChanged(original: string[]): Promise<boolean> {
     const newList = await this.getAllNames();
     return JSON.stringify(newList) !== JSON.stringify(original);
   }
 
+// Get number of Pokémon displayed in the list
   async getCount(): Promise<number> {
-    await this.listItems.first().waitFor({ state: 'visible' }); // ensure list is rendered
+    await this.listItems.first().waitFor({ state: 'visible' });
     return this.listItems.count();
   }
+
+  async assertCount(expected: number) {
+      await expect(this.listItems).toHaveCount(expected);
+    }
+
+// Assert that the list of names matches a given array
+async assertListEquals(expected: string[]) {
+  const actual = await this.getAllNames();
+  expect(actual).toEqual(expected);
+}
+
 }
