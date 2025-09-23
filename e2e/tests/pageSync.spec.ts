@@ -83,3 +83,4 @@ test('Theme change in Settings Page reflects in List Page', async ({ page }) => 
   await expect(listDropdown).toHaveValue('dark');
   console.log('List Page theme reflected dark');
 });
+

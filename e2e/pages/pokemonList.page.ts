@@ -33,11 +33,19 @@ async goto() {
     return this.listItems.first().innerText();
   }
 
-  // Click a Pokémon by index and return a Detail Page object
-   async clickPokemonByIndex(index: number): Promise<PokemonDetailPage> {
-      await this.listItems.nth(index).click();
-      return new PokemonDetailPage(this.page);
-    }
+async clickPokemonByIndex(index: number): Promise<PokemonDetailPage> {
+  const link = this.listItems.nth(index).locator('a');
+  const href = await link.getAttribute('href');
+  if (!href) {
+    throw new Error(`No href found for Pokémon link at index ${index}`);
+  }
+  const normalizedHref = href.toLowerCase();
+  console.log(`Clicking Pokémon link at index ${index}: ${href} (normalized: ${normalizedHref})`);
+
+  await this.page.goto(normalizedHref);
+  return new PokemonDetailPage(this.page);
+}
+
 
  // Go to next page
   async clickNext() {

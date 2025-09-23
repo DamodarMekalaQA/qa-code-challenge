@@ -4,11 +4,15 @@ import { changePageSizeUp, changePageSizeDown, appendToPageSize, tryAppendValue 
 
 test('Next button should load a different set of Pokémon', async ({ listPage }) => {
   const original = await listPage.getAllNames();
+  console.log(" list before clicking Next:", original);
   await listPage.clickNext();
+   await listPage.page.waitForTimeout(3000);
+   const newList = await listPage.getAllNames();
+    console.log("New list after clicking Next:", newList);
   const changed = await listPage.listChanged(original);
   expect(changed).toBe(true);
 });
-/*
+
   test('Prev button should be disabled on the first page', async ({ listPage }) => {
     await expect(listPage.prevButton).toBeDisabled();
   });
@@ -17,6 +21,7 @@ test('Next button should load a different set of Pokémon', async ({ listPage })
     const original = await listPage.getAllNames();
     await listPage.clickNext();
     await listPage.clickPrev();
+    await listPage.page.waitForTimeout(1000);
     const backToOriginal = await listPage.getAllNames();
     expect(backToOriginal).toEqual(original);
   });
@@ -108,4 +113,3 @@ test('List Page only accepts appending 0 or 5, rejects others', async ({ listPag
        await tryAppendValue(listPage.pageSizeInput, val, '20');
      }
    });
-*/

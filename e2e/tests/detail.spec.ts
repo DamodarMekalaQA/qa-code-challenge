@@ -6,6 +6,7 @@ test('should show correct Pokémon after clicking from list', async ({ listPage,
   const firstName = await listPage.getFirstPokemonName();
   InMemory.set('pokemonName', firstName);
   console.log(`Stored in memory: ${firstName}`);
+ const detailPage: PokemonDetailPage = await listPage.clickPokemonByIndex(0);
 
   // Add listeners for browser + API errors
   page.on('console', (msg) => {
@@ -14,17 +15,15 @@ test('should show correct Pokémon after clicking from list', async ({ listPage,
     }
   });
 
-  page.on('response', async (response) => {
-    if (response.url().includes('/pokemon/') && !response.ok()) {
-      const body = await response.text();
-      console.log(
-        `API FAILED: ${response.url()} -> ${response.status()} ${response.statusText()}`
-      );
-      console.log(`Response body: ${body}`);
-    }
-  });
-
-  const detailPage = await listPage.clickPokemonByIndex(0);
+   page.on('response', async (response) => {
+      if (response.url().includes('/pokemon/')) {
+        if (!response.ok()) {
+          console.log(`❌ API FAILED: ${response.url()} -> ${response.status()} ${response.statusText()}`);
+        } else {
+          console.log(`✅ API SUCCESS: ${response.url()} -> ${response.status()}`);
+        }
+      }
+    });
 
   const storedName = InMemory.get<string>('pokemonName');
   await detailPage.assertPokemonName(storedName!);
