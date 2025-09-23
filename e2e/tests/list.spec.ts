@@ -1,5 +1,5 @@
-import { expect } from '@playwright/test';
 import { test } from '../fixtures/test-fixtures';
+import { expect } from '@playwright/test';
 import { changePageSizeUp, changePageSizeDown, appendToPageSize, tryAppendValue } from '../utils/pageSizeHelpers';
 
 test('Next button should load a different set of Pokémon', async ({ listPage }) => {

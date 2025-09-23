@@ -1,5 +1,5 @@
-import { expect } from '@playwright/test';
 import { test } from '../fixtures/test-fixtures';
+import { expect } from '@playwright/test';
 import { changePageSizeUp, changePageSizeDown } from '../utils/pageSizeHelpers';
 
 test('List Page change reflects in Settings Page (ArrowUp)', async ({ listPage, settingsPage, page }) => {

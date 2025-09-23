@@ -1,5 +1,5 @@
-import { expect } from '@playwright/test';
 import { test } from '../fixtures/test-fixtures';
+import { expect } from '@playwright/test';
 import { changePageSizeUp, changePageSizeDown } from '../utils/pageSizeHelpers';
 
 test('Density setting sync between Settings and List Pages', async ({ settingsPage, page }) => {

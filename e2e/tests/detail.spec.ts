@@ -1,4 +1,5 @@
 import { test } from '../fixtures/test-fixtures';
+import { expect } from '@playwright/test';
 import { InMemory } from '../utils/inMemory';
 
 test('should show correct Pokémon after clicking from list', async ({ listPage, page }) => {
