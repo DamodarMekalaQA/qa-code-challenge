@@ -6,7 +6,12 @@
   --border: #e5e7eb;
 }
 
-[data-theme='dark'] {
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --fg: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #22d3ee;
+  --border: #1f2937;
 }
 
 * {
@@ -26,11 +31,11 @@ body {
     Roboto,
     Ubuntu,
     Cantarell,
-    'Helvetica Neue',
+    "Helvetica Neue",
     Arial,
-    'Noto Sans',
-    'Apple Color Emoji',
-    'Segoe UI Emoji';
+    "Noto Sans",
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
   background: var(--bg);
   color: var(--fg);
 }
@@ -136,7 +141,7 @@ body {
   margin-right: 12px;
 }
 
-[data-density='compact'] .list-item {
+[data-density="compact"] .list-item {
   padding: 4px 8px;
 }
 

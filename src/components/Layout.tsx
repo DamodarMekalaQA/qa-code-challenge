@@ -1,9 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import ThemeSelector from '@features/settings/components/ThemeSelector';
+import { Link, NavLink, Outlet } from "react-router-dom";
+import ThemeSelector from "@features/settings/components/ThemeSelector";
+import { useSelector } from "react-redux";
+import { selectTheme } from "@features/settings/state/settingsSelectors";
 
 export default function Layout() {
+  const theme = useSelector(selectTheme);
   return (
-    <div className="app" data-theme={{}}>
+    <div className="app" data-theme={{ theme }}>
       <header className="header">
         <Link to="/" className="brand">
           Pokédex
