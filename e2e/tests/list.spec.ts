@@ -3,6 +3,7 @@ import { test } from '../fixtures/test-fixtures';
 import { changePageSizeUp, changePageSizeDown, appendToPageSize, tryAppendValue } from '../utils/pageSizeHelpers';
 
 test('Next button should load a different set of Pokémon', async ({ listPage }) => {
+  const pageSize: number = parseInt(await listPage.pageSizeInput.inputValue(), 10);
   const original = await listPage.getAllNames();
   console.log(" list before clicking Next:", original);
   await listPage.clickNext();
@@ -11,6 +12,7 @@ test('Next button should load a different set of Pokémon', async ({ listPage })
     console.log("New list after clicking Next:", newList);
   const changed = await listPage.listChanged(original);
   expect(changed).toBe(true);
+   expect(newList.length).toBe(pageSize);
 });
 
   test('Prev button should be disabled on the first page', async ({ listPage }) => {
@@ -20,6 +22,7 @@ test('Next button should load a different set of Pokémon', async ({ listPage })
   test('Prev button should return to the first set after navigating Next', async ({ listPage }) => {
     const original = await listPage.getAllNames();
     await listPage.clickNext();
+    await expect(listPage.prevButton).toBeEnabled();
     await listPage.clickPrev();
     await listPage.page.waitForTimeout(1000);
     const backToOriginal = await listPage.getAllNames();
@@ -112,4 +115,10 @@ test('List Page only accepts appending 0 or 5, rejects others', async ({ listPag
      for (const val of ['a','!','@']) {
        await tryAppendValue(listPage.pageSizeInput, val, '20');
      }
+   });
+
+   test('Clicking Pokédex brand navigates to Home', async ({ page }) => {
+     await page.goto('/settings');
+     await page.getByRole('link', { name: 'Pokédex' }).click();
+     await expect(page).toHaveURL('/');
    });

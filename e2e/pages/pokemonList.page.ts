@@ -30,6 +30,7 @@ async goto() {
 
 // Get the first Pokémon’s name
   async getFirstPokemonName(): Promise<string> {
+    await this.listItems.first().waitFor({ state: 'visible', timeout: 10000 });
     return this.listItems.first().innerText();
   }
 
@@ -46,6 +47,12 @@ async clickPokemonByIndex(index: number): Promise<PokemonDetailPage> {
   return new PokemonDetailPage(this.page);
 }
 
+// returns only the Pokémon name at index
+async getPokemonNameByIndex(index: number): Promise<string> {
+  const item = this.listItems.nth(index);
+  await item.waitFor({ state: 'visible', timeout: 10000 });
+  return (await item.innerText()).trim();
+}
 
  // Go to next page
   async clickNext() {
