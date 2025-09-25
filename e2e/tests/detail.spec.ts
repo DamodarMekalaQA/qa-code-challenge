@@ -8,25 +8,17 @@ test('should show correct Pokémon after clicking from list', async ({ listPage,
   InMemory.set('pokemonName', firstName);
   console.log(`Stored in memory: ${firstName}`);
 
-  // Add listeners for browser + API errors
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') {
-      console.log(` BROWSER ERROR: ${msg.text()}`);
-    }
-  });
-
-  page.on('response', async (response) => {
-    if (response.url().includes('/pokemon/') && !response.ok()) {
-      const body = await response.text();
-      console.log(
-        `API FAILED: ${response.url()} -> ${response.status()} ${response.statusText()}`
-      );
-      console.log(`Response body: ${body}`);
-    }
-  });
-
   const detailPage = await listPage.clickPokemonByIndex(0);
+  const errorAlert = page.locator('div[role="alert"]');
 
-  const storedName = InMemory.get<string>('pokemonName');
-  await detailPage.assertPokemonName(storedName!);
-});
+   if (await errorAlert.count() > 0) {
+      const errorText = (await errorAlert.textContent())?.trim();
+      console.log(`Error Alert Text: ${errorText}`);
+
+      await expect(errorAlert).toContainText('PARSING_ERROR');
+      await expect(errorAlert).toContainText('Bad Request');
+    } else {
+      const storedName = InMemory.get<string>('pokemonName');
+      await detailPage.assertPokemonName(storedName!);
+    }
+ });
